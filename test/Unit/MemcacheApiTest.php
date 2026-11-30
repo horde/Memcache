@@ -55,7 +55,6 @@ class MemcacheApiTest extends TestCase
         // Inject mock driver via reflection
         $reflection = new ReflectionClass($this->cache);
         $property = $reflection->getProperty('memcache');
-        $property->setAccessible(true);
         $property->setValue($this->cache, $this->mockDriver);
     }
 
@@ -221,7 +220,6 @@ class MemcacheApiTest extends TestCase
     {
         $reflection = new ReflectionClass($this->cache);
         $method = $reflection->getMethod('convertTtl');
-        $method->setAccessible(true);
 
         $result = $method->invoke($this->cache, null);
         $this->assertEquals(0, $result);
@@ -231,7 +229,6 @@ class MemcacheApiTest extends TestCase
     {
         $reflection = new ReflectionClass($this->cache);
         $method = $reflection->getMethod('convertTtl');
-        $method->setAccessible(true);
 
         $result = $method->invoke($this->cache, 3600);
         $this->assertEquals(3600, $result);
@@ -241,7 +238,6 @@ class MemcacheApiTest extends TestCase
     {
         $reflection = new ReflectionClass($this->cache);
         $method = $reflection->getMethod('convertTtl');
-        $method->setAccessible(true);
 
         $interval = new DateInterval('PT1H'); // 1 hour
         $result = $method->invoke($this->cache, $interval);
